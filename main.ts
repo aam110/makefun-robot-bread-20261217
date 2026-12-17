@@ -496,6 +496,11 @@ for (let i = 0; i < 180; i++) {
   const [fx, fy] = at(-32, 6);
   ell(fx, fy, 26, 13, solid(C(238, 220, 190, 200)), deg, 6); // flour smudge on band
   ellArc(bx, by, 72, 20, 15, 165, 4, solid(C(206, 192, 166, 170)));
+  // pleat seams in the crown so the hat reads as a hat, not a flour blob
+  for (const dx of [-38, 0, 38]) {
+    const [px1, py1] = at(dx, -66), [px2, py2] = at(dx * 1.25, -12);
+    capsule(px1, py1, px2, py2, 3.5, solid(C(196, 178, 148, 195)));
+  }
 }
 // antenna bent sideways with effort, glowing bulb peeking right of the dome
 bezier([[636, 452], [706, 444], [736, 486]], 8, solid(C(96, 158, 164)));
